@@ -14,6 +14,9 @@ def main():
     with tempfile.TemporaryDirectory(prefix="aim-qa-") as t:
         root = Path(t)
         env = os.environ.copy()
+        # Keep the installed browser accessible when replacing the Windows test profile.
+        if os.name == "nt" and env.get("LOCALAPPDATA"):
+            env.setdefault("PLAYWRIGHT_BROWSERS_PATH", str(Path(env["LOCALAPPDATA"]) / "ms-playwright"))
         for key in (
             "HOME",
             "USERPROFILE",
