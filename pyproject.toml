@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aimtracker"
+version = "0.1.0rc1"
+requires-python = ">=3.12"
+dependencies = ["fastapi==0.168.1", "uvicorn==0.57.0", "tzdata==2026.6"]
+
+[project.optional-dependencies]
+dev = ["pytest>=9", "httpx2>=2", "ruff>=0.17"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E","F","I","UP","B"]
+ignore = ["B008","E501"]

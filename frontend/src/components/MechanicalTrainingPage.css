@@ -1,0 +1,1451 @@
+/* ======================================================================
+   ENTRENAMIENTO MECÁNICO
+   Native module styles. Uses only AimTracker design tokens so the dark
+   theme, light theme, typography, radii and spacing match the rest of the app.
+   ====================================================================== */
+
+.mech-page {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+  max-width: 100%;
+  padding: 16px;
+  border: 1px solid var(--border, #2d3945);
+  border-radius: var(--radius-lg, 16px);
+  background: var(--bg-surface, #12191f);
+  color: var(--text-primary, #f5f7fa);
+  font-family: var(--font-family, inherit);
+  font-size: var(--text-base, 14px);
+}
+
+.mech-page *,
+.mech-page *::before,
+.mech-page *::after {
+  box-sizing: border-box;
+}
+
+.mech-page-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px 18px;
+}
+
+.mech-page-header h2 {
+  margin: 0;
+  font-size: var(--text-2xl, 22px);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+}
+
+.mech-page-header p {
+  margin: 4px 0 0;
+  color: var(--text-secondary, #bac8d2);
+  font-size: var(--text-sm, 13px);
+  line-height: 1.45;
+  max-width: 78ch;
+}
+
+.mech-header-note {
+  color: var(--text-muted, #96aab7);
+  font-size: var(--text-xs, 12px);
+  line-height: 1.45;
+  max-width: 42ch;
+  text-align: right;
+}
+
+.mech-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--border, #2d3945);
+  border-radius: var(--radius-md, 10px);
+  background: var(--bg-elevated, #19232d);
+}
+
+.mech-tab {
+  appearance: none;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-secondary, #bac8d2);
+  padding: 7px 11px;
+  border-radius: var(--radius-sm, 6px);
+  font: inherit;
+  font-size: var(--text-sm, 13px);
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background var(--duration-fast, 150ms), color var(--duration-fast, 150ms), border-color var(--duration-fast, 150ms);
+}
+
+.mech-tab:hover {
+  background: var(--bg-card-hover, #233240);
+  color: var(--text-primary, #f5f7fa);
+}
+
+.mech-tab.is-active {
+  background: var(--accent-light, color-mix(in srgb, var(--accent, #69e3bb) 11%, transparent));
+  border-color: var(--accent-border, color-mix(in srgb, var(--accent, #69e3bb) 38%, transparent));
+  color: var(--accent-text, var(--accent, #69e3bb));
+}
+
+.mech-tab:focus-visible,
+.mech-page button:focus-visible,
+.mech-page input:focus-visible,
+.mech-page select:focus-visible,
+.mech-page textarea:focus-visible,
+.mech-page summary:focus-visible {
+  outline: 2px solid var(--border-focus, var(--accent, #69e3bb));
+  outline-offset: 2px;
+}
+
+.mech-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 9px 12px;
+  border: 1px solid var(--border, #2d3945);
+  border-radius: var(--radius-md, 10px);
+  background: var(--bg-elevated, #19232d);
+  font-size: var(--text-sm, 13px);
+  line-height: 1.45;
+}
+
+.mech-banner-ok {
+  border-color: var(--success-border, color-mix(in srgb, var(--success, #58d69f) 38%, transparent));
+  background: var(--success-light, color-mix(in srgb, var(--success, #58d69f) 11%, transparent));
+  color: var(--text-primary, #f5f7fa);
+}
+
+.mech-banner-error {
+  border-color: var(--danger-border, color-mix(in srgb, var(--danger, #f38d96) 38%, transparent));
+  background: var(--danger-light, color-mix(in srgb, var(--danger, #f38d96) 11%, transparent));
+  color: var(--text-primary, #f5f7fa);
+}
+
+.mech-banner-warn {
+  border-color: var(--warning-border, color-mix(in srgb, var(--warning, #edb768) 38%, transparent));
+  background: var(--warning-light, color-mix(in srgb, var(--warning, #edb768) 11%, transparent));
+  color: var(--text-primary, #f5f7fa);
+}
+
+.mech-banner-close {
+  margin-left: auto;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary, #bac8d2);
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 2px;
+}
+
+.mech-content {
+  min-width: 0;
+}
+
+.mech-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.mech-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px 14px;
+}
+
+.mech-date-controls,
+.mech-inline-actions,
+.mech-segmented {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.mech-segmented {
+  padding: 3px;
+  border: 1px solid var(--border, #2d3945);
+  border-radius: var(--radius-md, 10px);
+  background: var(--bg-elevated, #19232d);
+}
+
+.mech-btn-sm {
+  padding: 5px 9px !important;
+  font-size: var(--text-sm, 13px) !important;
+  min-height: 28px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.mech-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border: 1px solid var(--border, #2d3945);
+  border-radius: var(--radius-sm, 6px);
+  background: var(--bg-elevated, #19232d);
+  color: var(--text-secondary, #bac8d2);
+  cursor: pointer;
+}
+
+.mech-icon-btn:hover:not(:disabled) {
+  border-color: var(--border-hover, #51677d);
+  color: var(--text-primary, #f5f7fa);
+}
+
+.mech-icon-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.mech-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid var(--border, #2d3945);
+  border-radius: var(--radius-lg, 16px);
+  background: var(--bg-elevated, #19232d);
+}
+
+.mech-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px 14px;
+}
+
+.mech-card-head h3 {
+  margin: 0;
+  font-size: var(--text-lg, 16px);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.mech-card-head p {
+  margin: 3px 0 0;
+  color: var(--text-secondary, #bac8d2);
+  font-size: var(--text-sm, 13px);
+  line-height: 1.45;
+}
+
+.mech-card h4 {
+  margin: 4px 0 6px;
+  font-size: var(--text-md, 15px);
+  font-weight: 700;
+}
+
+.mech-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.mech-metric-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+  gap: 10px;
+}
+
+.mech-metric-grid-sm {
+  grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+}
+
+.mech-metric {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--border, #2d3945);
+  border-radius: var(--radius-md, 10px);
+  background: var(--bg-surface, #12191f);
+}
+
+.mech-metric-label {
+  color: var(--text-secondary, #bac8d2);
+  font-size: var(--text-xs, 12px);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.mech-metric-value {
+  font-size: var(--text-xl, 18px);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.mech-metric-note {
+  color: var(--text-muted, #96aab7);
+  font-size: var(--text-xs, 12px);
+  line-height: 1.4;
+}
+
+.mech-metric-good .mech-metric-value {
+  color: var(--success, #58d69f);
+}
+
+.mech-metric-warn .mech-metric-value {
+  color: var(--warning, #edb768);
+}
+
+.mech-table-wrap {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--border, #2d3945);
+  border-radius: var(--radius-md, 10px);
+  background: var(--bg-surface, #12191f);
+}
+
+.mech-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm, 13px);
+}
+
+.mech-table th,
+.mech-table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border, #2d3945);
+  text-align: left;
+  vertical-align: top;
+}
+
+.mech-table th {
+  color: var(--text-secondary, #bac8d2);
+  font-size: var(--text-xs, 12px);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  background: var(--bg-elevated, #19232d);
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.mech-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.mech-table-compact th,
+.mech-table-compact td {
+  padding: 6px 8px;
+}
+
+.mech-row-inactive {
+  opacity: 0.62;
+}
+
+.mech-row-official.has-official {
+  background: var(--success-light, color-mix(in srgb, var(--success, #58d69f) 11%, transparent));
+}
+
+.mech-official-group {
+  border-left: 3px solid var(--success, #58d69f);
+}
+
+.mech-official-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-variant-numeric: tabular-nums;
+}
+
+.mech-official-flag {
+  color: var(--success, #58d69f);
+  font-size: var(--text-xs, 12px);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.mech-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border: 1px solid var(--border, #2d3945);
+  border-radius: var(--radius-pill, 999px);
+  font-size: var(--text-xs, 12px);
+  font-weight: 700;
+  white-space: nowrap;
+  line-height: 1.5;
+}
+
+.mech-badge-good {
+  border-color: var(--success-border, color-mix(in srgb, var(--success, #58d69f) 38%, transparent));
+  background: var(--success-light, color-mix(in srgb, var(--success, #58d69f) 11%, transparent));
+  color: var(--success, #58d69f);
+}
+
+.mech-badge-warn {
+  border-color: var(--warning-border, color-mix(in srgb, var(--warning, #edb768) 38%, transparent));
+  background: var(--warning-light, color-mix(in srgb, var(--warning, #edb768) 11%, transparent));
+  color: var(--warning, #edb768);
+}
+
+.mech-badge-bad {
+  border-color: var(--danger-border, color-mix(in srgb, var(--danger, #f38d96) 38%, transparent));
+  background: var(--danger-light, color-mix(in srgb, var(--danger, #f38d96) 11%, transparent));
+  color: var(--danger, #f38d96);
+}
+
+.mech-badge-info {
+  border-color: var(--accent-border, color-mix(in srgb, var(--accent, #69e3bb) 38%, transparent));
+  background: var(--accent-light, color-mix(in srgb, var(--accent, #69e3bb) 11%, transparent));
+  color: var(--accent-text, var(--accent, #69e3bb));
+}
+
+.mech-badge-unknown {
+  border-color: var(--purple-border, color-mix(in srgb, var(--purple, #b099f5) 38%, transparent));
+  background: var(--purple-light, color-mix(in srgb, var(--purple, #b099f5) 11%, transparent));
+  color: var(--purple, #b099f5);
+}
+
+.mech-badge-neutral {
+  background: var(--bg-surface, #12191f);
+  color: var(--text-secondary, #bac8d2);
+}
+
+.mech-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 6px;
+  border: 1px solid var(--border, #2d3945);
+  border-radius: var(--radius-sm, 6px);
+  background: var(--bg-surface, #12191f);
+  color: var(--text-secondary, #bac8d2);
+  font-size: var(--text-xs, 12px);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.mech-tag-good {
+  border-color: var(--success-border, color-mix(in srgb, var(--success, #58d69f) 38%, transparent));
+  background: var(--success-light, color-mix(in srgb, var(--success, #58d69f) 11%, transparent));
+  color: var(--success, #58d69f);
+}
+
+.mech-tag-bad {
+  border-color: var(--danger-border, color-mix(in srgb, var(--danger, #f38d96) 38%, transparent));
+  background: var(--danger-light, color-mix(in srgb, var(--danger, #f38d96) 11%, transparent));
+  color: var(--danger, #f38d96);
+}
+
+.mech-muted {
+  color: var(--text-muted, #96aab7);
+}
+
+.mech-small {
+  font-size: var(--text-xs, 12px);
+  line-height: 1.45;
+}
+
+.mech-explanation {
+  display: block;
+  margin-top: 2px;
+  max-width: 34ch;
+}
+
+.mech-validation {
+  font-size: var(--text-xs, 12px);
+  font-weight: 700;
+}
+
+.mech-validation-confirmed {
+  color: var(--success, #58d69f);
+}
+
+.mech-validation-probable {
+  color: var(--accent-text, var(--accent, #69e3bb));
+}
+
+.mech-validation-unconfirmed_coverage {
+  color: var(--warning, #edb768);
+}
+
+.mech-empty {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 18px;
+  border: 1px dashed var(--border-hover, #51677d);
+  border-radius: var(--radius-md, 10px);
+  background: var(--bg-surface, #12191f);
+  text-align: center;
+}
+
+.mech-empty-large {
+  align-items: center;
+  gap: 10px;
+  padding: 26px;
+}
+
+.mech-empty h3,
+.mech-empty h4 {
+  margin: 0;
+  font-size: var(--text-lg, 16px);
+}
+
+.mech-empty p {
+  margin: 0;
+  color: var(--text-secondary, #bac8d2);
+  font-size: var(--text-sm, 13px);
+  max-width: 80ch;
+}
+
+.mech-divider {
+  height: 1px;
+  width: 100%;
+  background: var(--border, #2d3945);
+  margin: 4px 0;
+}
+
+.mech-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  font-size: var(--text-xs, 12px);
+  color: var(--text-secondary, #bac8d2);
+  font-weight: 600;
+}
+
+.mech-field-wide {
+  grid-column: 1 / -1;
+}
+
+.mech-field-inline {
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.mech-field-inline > span {
+  white-space: nowrap;
+}
+
+.mech-page input,
+.mech-page select,
+.mech-page textarea {
+  border: 1px solid var(--border, #2d3945);
+  border-radius: var(--radius-sm, 6px);
+  background: var(--bg-input, #10171c);
+  color: var(--text-primary, #f5f7fa);
+  padding: 5px 8px;
+  font: inherit;
+  font-size: var(--text-sm, 13px);
+  min-height: 30px;
+  max-width: 100%;
+}
+
+.mech-page textarea {
+  resize: vertical;
+  min-height: 52px;
+}
+
+.mech-page input[type='checkbox'] {
+  min-height: 0;
+  width: 15px;
+  height: 15px;
+  accent-color: var(--accent, #69e3bb);
+}
+
+.mech-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--text-sm, 13px);
+  color: var(--text-secondary, #bac8d2);
+  min-height: 30px;
+}
+
+.mech-link-form,
+.mech-profile-editor {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 10px;
+  align-items: end;
+  width: 100%;
+}
+
+.mech-profile-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 10px;
+}
+
+.mech-profile-card {
+  border: 1px solid var(--border, #2d3945);
+  border-radius: var(--radius-md, 10px);
+  background: var(--bg-surface, #12191f);
+  padding: 9px 12px;
+}
+
+.mech-profile-card summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.mech-profile-card summary::-webkit-details-marker {
+  display: none;
+}
+
+.mech-profile-card[open] summary {
+  margin-bottom: 10px;
+}
+
+.mech-alert-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mech-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  padding: 6px 9px;
+  border: 1px solid var(--border, #2d3945);
+  border-radius: var(--radius-sm, 6px);
+  background: var(--bg-surface, #12191f);
+  font-size: var(--text-sm, 13px);
+  line-height: 1.45;
+}
+
+.mech-alert-warning {
+  border-color: var(--warning-border, color-mix(in srgb, var(--warning, #edb768) 38%, transparent));
+  background: var(--warning-light, color-mix(in srgb, var(--warning, #edb768) 11%, transparent));
+}
+
+.mech-alert-critical {
+  border-color: var(--danger-border, color-mix(in srgb, var(--danger, #f38d96) 38%, transparent));
+  background: var(--danger-light, color-mix(in srgb, var(--danger, #f38d96) 11%, transparent));
+}
+
+.mech-expanded-row td {
+  padding: 0;
+  background: var(--bg-elevated, #19232d);
+}
+
+.mech-expanded-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  border-top: 1px dashed var(--border, #2d3945);
+}
+
+.mech-official-detail h4 {
+  margin: 0 0 6px;
+}
+
+.mech-metrics-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 6px 14px;
+  margin: 0;
+}
+
+.mech-metrics-list div {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.mech-metrics-list dt {
+  color: var(--text-muted, #96aab7);
+  font-size: var(--text-xs, 12px);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.mech-metrics-list dd {
+  margin: 0;
+  font-size: var(--text-sm, 13px);
+  font-variant-numeric: tabular-nums;
+}
+
+.mech-practice-block {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px;
+  border: 1px solid var(--warning-border, color-mix(in srgb, var(--warning, #edb768) 38%, transparent));
+  border-radius: var(--radius-md, 10px);
+  background: var(--warning-light, color-mix(in srgb, var(--warning, #edb768) 11%, transparent));
+}
+
+.mech-practice-block h4 {
+  margin: 0;
+}
+
+.mech-inline-error {
+  margin: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--danger-border, color-mix(in srgb, var(--danger, #f38d96) 38%, transparent));
+  border-radius: var(--radius-md, 10px);
+  background: var(--danger-light, color-mix(in srgb, var(--danger, #f38d96) 11%, transparent));
+  color: var(--text-primary, #f5f7fa);
+  font-size: var(--text-sm, 13px);
+}
+
+.mech-form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 10px;
+  align-items: end;
+}
+
+.mech-fieldset {
+  border: 1px solid var(--border, #2d3945);
+  border-radius: var(--radius-md, 10px);
+  padding: 10px 12px;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.mech-fieldset legend {
+  padding: 0 4px;
+  color: var(--text-secondary, #bac8d2);
+  font-size: var(--text-xs, 12px);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.mech-day-toggles {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.mech-day-toggle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 7px 4px;
+  border: 1px solid var(--border, #2d3945);
+  border-radius: var(--radius-md, 10px);
+  background: var(--bg-surface, #12191f);
+  color: var(--text-secondary, #bac8d2);
+  font: inherit;
+  cursor: pointer;
+}
+
+.mech-day-toggle strong {
+  font-size: var(--text-sm, 13px);
+}
+
+.mech-day-toggle span {
+  font-size: var(--text-xs, 12px);
+  color: var(--text-muted, #96aab7);
+}
+
+.mech-day-toggle.is-train {
+  border-color: var(--accent-border, color-mix(in srgb, var(--accent, #69e3bb) 38%, transparent));
+  background: var(--accent-light, color-mix(in srgb, var(--accent, #69e3bb) 11%, transparent));
+  color: var(--text-primary, #f5f7fa);
+}
+
+.mech-day-toggle.is-rest {
+  opacity: 0.72;
+}
+
+.mech-day-toggle.is-active {
+  box-shadow: 0 0 0 1px var(--accent, #69e3bb);
+}
+
+.mech-day-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+
+.mech-day-tab {
+  border: 1px solid var(--border, #2d3945);
+  background: var(--bg-surface, #12191f);
+  color: var(--text-secondary, #bac8d2);
+  padding: 4px 9px;
+  border-radius: var(--radius-sm, 6px);
+  font: inherit;
+  font-size: var(--text-sm, 13px);
+  cursor: pointer;
+}
+
+.mech-day-tab.is-active {
+  border-color: var(--accent-border, color-mix(in srgb, var(--accent, #69e3bb) 38%, transparent));
+  background: var(--accent-light, color-mix(in srgb, var(--accent, #69e3bb) 11%, transparent));
+  color: var(--accent-text, var(--accent, #69e3bb));
+  font-weight: 700;
+}
+
+.mech-builder-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.85fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.mech-exercise-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 430px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+.mech-exercise-list li {
+  border: 1px solid var(--border, #2d3945);
+  border-radius: var(--radius-md, 10px);
+  background: var(--bg-surface, #12191f);
+  padding: 7px 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.mech-exercise-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.mech-exercise-head strong {
+  font-size: var(--text-sm, 13px);
+  overflow-wrap: anywhere;
+}
+
+.mech-exercise-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+}
+
+.mech-exercise-meta input {
+  width: 82px;
+}
+
+.mech-builder-save-row {
+  margin-top: 10px;
+}
+
+.mech-scenario-results {
+  list-style: none;
+  margin: 8px 0 12px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 230px;
+  overflow-y: auto;
+}
+
+.mech-scenario-results li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 5px 8px;
+  border: 1px solid var(--border, #2d3945);
+  border-radius: var(--radius-sm, 6px);
+  background: var(--bg-surface, #12191f);
+  font-size: var(--text-sm, 13px);
+}
+
+.mech-scenario-results li > span {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.mech-new-scenario {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 9px;
+  border: 1px dashed var(--border-hover, #51677d);
+  border-radius: var(--radius-md, 10px);
+  background: var(--bg-surface, #12191f);
+}
+
+.mech-routine-list,
+.mech-scenario-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mech-routine-card {
+  border: 1px solid var(--border, #2d3945);
+  border-radius: var(--radius-md, 10px);
+  background: var(--bg-surface, #12191f);
+  padding: 10px 12px;
+}
+
+.mech-routine-card > header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px 12px;
+}
+
+.mech-routine-card h4 {
+  margin: 0 0 3px;
+  font-size: var(--text-md, 15px);
+}
+
+.mech-routine-card p {
+  margin: 0;
+}
+
+.mech-routine-details,
+.mech-scenario-card details {
+  margin-top: 6px;
+  font-size: var(--text-sm, 13px);
+}
+
+.mech-routine-details summary,
+.mech-scenario-card summary {
+  cursor: pointer;
+}
+
+.mech-version-list {
+  margin: 6px 0 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: var(--text-sm, 13px);
+}
+
+.mech-calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.mech-calendar-head {
+  padding: 4px;
+  text-align: center;
+  color: var(--text-secondary, #bac8d2);
+  font-size: var(--text-xs, 12px);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.mech-calendar-blank {
+  min-height: 64px;
+  border-radius: var(--radius-sm, 6px);
+  background: transparent;
+}
+
+.mech-calendar-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  min-height: 68px;
+  padding: 6px 7px;
+  border: 1px solid var(--border, #2d3945);
+  border-radius: var(--radius-sm, 6px);
+  background: var(--bg-surface, #12191f);
+  color: var(--text-primary, #f5f7fa);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.mech-calendar-cell:hover {
+  border-color: var(--border-hover, #51677d);
+  background: var(--bg-card-hover, #233240);
+}
+
+.mech-calendar-cell strong {
+  font-size: var(--text-sm, 13px);
+  line-height: 1.1;
+}
+
+.mech-cal-cell-state,
+.mech-cal-cell-counts,
+.mech-cal-cell-rate {
+  font-size: 10px;
+  line-height: 1.25;
+  color: var(--text-secondary, #bac8d2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.mech-cal-cell-rate {
+  font-weight: 700;
+  color: var(--text-primary, #f5f7fa);
+}
+
+.mech-calendar-cell.is-selected {
+  outline: 2px solid var(--accent, #69e3bb);
+  outline-offset: 1px;
+}
+
+.mech-cal-good {
+  border-color: var(--success-border, color-mix(in srgb, var(--success, #58d69f) 38%, transparent));
+  background: var(--success-light, color-mix(in srgb, var(--success, #58d69f) 11%, transparent));
+}
+
+.mech-cal-warn {
+  border-color: var(--warning-border, color-mix(in srgb, var(--warning, #edb768) 38%, transparent));
+  background: var(--warning-light, color-mix(in srgb, var(--warning, #edb768) 11%, transparent));
+}
+
+.mech-cal-bad {
+  border-color: var(--danger-border, color-mix(in srgb, var(--danger, #f38d96) 38%, transparent));
+  background: var(--danger-light, color-mix(in srgb, var(--danger, #f38d96) 11%, transparent));
+}
+
+.mech-cal-unknown {
+  border-color: var(--purple-border, color-mix(in srgb, var(--purple, #b099f5) 38%, transparent));
+  background: var(--purple-light, color-mix(in srgb, var(--purple, #b099f5) 11%, transparent));
+}
+
+.mech-cal-info {
+  border-color: var(--accent-border, color-mix(in srgb, var(--accent, #69e3bb) 38%, transparent));
+  background: var(--accent-light, color-mix(in srgb, var(--accent, #69e3bb) 11%, transparent));
+}
+
+.mech-cal-neutral {
+  opacity: 0.78;
+}
+
+.mech-calendar-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  font-size: var(--text-xs, 12px);
+  color: var(--text-secondary, #bac8d2);
+}
+
+.mech-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.mech-legend-item i {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  border: 1px solid var(--border, #2d3945);
+  background: var(--bg-surface, #12191f);
+}
+
+.mech-legend-good i { background: var(--success, #58d69f); }
+.mech-legend-warn i { background: var(--warning, #edb768); }
+.mech-legend-bad i { background: var(--danger, #f38d96); }
+.mech-legend-unknown i { background: var(--purple, #b099f5); }
+.mech-legend-info i { background: var(--accent, #69e3bb); }
+
+.mech-month-label {
+  font-size: var(--text-md, 15px);
+}
+
+.mech-compact-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: var(--text-sm, 13px);
+}
+
+.mech-compact-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 8px;
+  border: 1px solid var(--border, #2d3945);
+  border-radius: var(--radius-sm, 6px);
+  background: var(--bg-surface, #12191f);
+}
+
+.mech-two-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  align-items: start;
+}
+
+.mech-note {
+  margin: 0;
+  padding: 9px 12px;
+  border: 1px solid var(--accent-border, color-mix(in srgb, var(--accent, #69e3bb) 38%, transparent));
+  border-radius: var(--radius-md, 10px);
+  background: var(--accent-light, color-mix(in srgb, var(--accent, #69e3bb) 11%, transparent));
+  color: var(--text-secondary, #bac8d2);
+  font-size: var(--text-sm, 13px);
+  line-height: 1.5;
+}
+
+.mech-scenario-card {
+  border: 1px solid var(--border, #2d3945);
+  border-radius: var(--radius-md, 10px);
+  background: var(--bg-surface, #12191f);
+  padding: 9px 12px;
+}
+
+.mech-scenario-card > summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  list-style: none;
+}
+
+.mech-scenario-card > summary::-webkit-details-marker {
+  display: none;
+}
+
+.mech-scenario-card > summary > span:first-child {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.mech-scenario-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.mech-history-charts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 10px;
+}
+
+.mech-history-charts h4 {
+  margin: 0 0 4px;
+  font-size: var(--text-xs, 12px);
+  color: var(--text-secondary, #bac8d2);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.mech-sparkline {
+  display: block;
+  width: 120px;
+  height: 30px;
+  color: var(--accent-text, var(--accent, #69e3bb));
+}
+
+.mech-history-charts .mech-sparkline {
+  width: 100%;
+  height: 48px;
+}
+
+.mech-coverage-box {
+  padding: 8px 10px;
+  border: 1px solid var(--border, #2d3945);
+  border-radius: var(--radius-md, 10px);
+  background: var(--bg-surface, #12191f);
+  font-size: var(--text-sm, 13px);
+}
+
+.mech-coverage-box ul {
+  margin: 4px 0 0;
+  padding-left: 18px;
+  color: var(--text-secondary, #bac8d2);
+}
+
+.mech-inline-warning {
+  display: flex;
+  align-items: flex-start;
+  gap: 5px;
+  margin-top: 4px;
+  color: var(--warning, #edb768);
+  font-size: var(--text-xs, 12px);
+  line-height: 1.4;
+}
+
+.mech-pairing-card {
+  padding: 12px 14px;
+  border: 1px solid var(--accent-border, color-mix(in srgb, var(--accent, #69e3bb) 38%, transparent));
+  border-radius: var(--radius-lg, 16px);
+  background: var(--accent-light, color-mix(in srgb, var(--accent, #69e3bb) 11%, transparent));
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.mech-pairing-card h4 {
+  margin: 0;
+  font-size: var(--text-md, 15px);
+}
+
+.mech-pairing-code {
+  align-self: flex-start;
+  padding: 8px 14px;
+  border: 1px dashed var(--accent-border, color-mix(in srgb, var(--accent, #69e3bb) 38%, transparent));
+  border-radius: var(--radius-md, 10px);
+  background: var(--bg-surface, #12191f);
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
+  font-size: var(--text-xl, 18px);
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  user-select: all;
+}
+
+.mech-command {
+  margin: 6px 0;
+  padding: 8px 10px;
+  border: 1px solid var(--border, #2d3945);
+  border-radius: var(--radius-sm, 6px);
+  background: var(--bg-input, #10171c);
+  color: var(--text-primary, #f5f7fa);
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
+  font-size: var(--text-xs, 12px);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.mech-state-legend {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: var(--text-sm, 13px);
+}
+
+.mech-state-legend li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.mech-state-legend li > span:last-child {
+  color: var(--text-secondary, #bac8d2);
+  line-height: 1.45;
+}
+
+.mech-spin {
+  animation: mech-spin 1s linear infinite;
+}
+
+@keyframes mech-spin {
+  to { transform: rotate(360deg); }
+}
+
+.mech-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 1100px) {
+  .mech-builder-columns,
+  .mech-two-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .mech-page {
+    padding: 12px;
+  }
+  .mech-page-header h2 {
+    font-size: var(--text-xl, 18px);
+  }
+  .mech-header-note {
+    text-align: left;
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 760px) {
+  .mech-tabs {
+    overflow-x: auto;
+    flex-wrap: nowrap;
+  }
+  .mech-day-toggles {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .mech-calendar-cell {
+    min-height: 58px;
+    padding: 4px;
+  }
+  .mech-cal-cell-state {
+    display: none;
+  }
+}
+
+/* ---- table density adjustments from visual QA (1920x1080 / 1366x768) ---- */
+.mech-table-summary {
+  min-width: 900px;
+}
+
+.mech-table-summary th,
+.mech-table-summary td {
+  padding: 6px 8px;
+}
+
+.mech-routine-cell {
+  min-width: 150px;
+  max-width: 230px;
+}
+
+.mech-routine-cell span,
+.mech-sync-cell span {
+  display: block;
+}
+
+.mech-table-daily {
+  min-width: 900px;
+}
+
+.mech-table-daily th,
+.mech-table-daily td {
+  padding: 6px 7px;
+}
+
+.mech-table-daily .mech-explanation {
+  max-width: 21ch;
+  font-size: 10px;
+}
+
+.mech-analytics-table {
+  min-width: 980px;
+}
+
+.mech-tag-block {
+  display: table;
+  margin-top: 3px;
+}
+
+.mech-block {
+  display: block;
+}
+
+.mech-ma-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.mech-expand-btn {
+  white-space: nowrap;
+}
+
+.mech-table-summary th,
+.mech-table-summary td,
+.mech-table-daily th,
+.mech-table-daily td,
+.mech-analytics-table th,
+.mech-analytics-table td {
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+.mech-table-summary th,
+.mech-table-daily th,
+.mech-analytics-table th {
+  white-space: normal;
+  letter-spacing: 0.02em;
+}
+
+.mech-table-summary td .btn,
+.mech-table-daily td .btn {
+  white-space: nowrap;
+}
+
+/* ---- Playlist & catalog panels ---- */
+.mech-playlist-column {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.mech-playlist-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 10px;
+  border: 1px solid var(--border, #2d3945);
+  border-radius: var(--radius-md, 10px);
+  background: var(--bg-surface, #12191f);
+  max-height: 190px;
+  overflow: auto;
+}
+
+.mech-playlist-preview p {
+  margin: 0;
+}
+
+.mech-catalog-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--accent-border, color-mix(in srgb, var(--accent, #69e3bb) 38%, transparent));
+  border-radius: var(--radius-md, 10px);
+  background: var(--accent-light, color-mix(in srgb, var(--accent, #69e3bb) 11%, transparent));
+}
+
+.mech-row-selected {
+  background: var(--accent-light, color-mix(in srgb, var(--accent, #69e3bb) 11%, transparent)) !important;
+}
+
+.mech-catalog-detail h4 {
+  margin: 0;
+}

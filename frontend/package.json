@@ -1,0 +1,30 @@
+{
+  "name": "aimtracker",
+  "private": true,
+  "version": "0.1.0-rc.1",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "domain": "node --test src/domain/*.test.ts src/trends.test.ts",
+    "test": "vitest run",
+    "lint": "oxlint"
+  },
+  "dependencies": {
+    "lucide-react": "^1.27.0",
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7"
+  },
+  "devDependencies": {
+    "@types/node": "^24.13.2",
+    "@types/react": "^19.2.17",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.0.3",
+    "jsdom": "^30.0.1",
+    "oxlint": "^1.71.0",
+    "playwright": "^1.65.2",
+    "typescript": "~6.0.2",
+    "vite": "~8.1.7",
+    "vitest": "~4.1.12"
+  }
+}
